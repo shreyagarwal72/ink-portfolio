@@ -1,0 +1,17 @@
+{
+  "pen": {
+    "width": 417,
+    "height": 429,
+    "nibX": 6,
+    "nibY": 410,
+    "angleDeg": 46.0
+  },
+  "bottle": {
+    "width": 381,
+    "height": 409,
+    "mouthCx": 187,
+    "mouthCy": 98,
+    "mouthRx": 80,
+    "mouthRy": 41
+  }
+}
