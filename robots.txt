@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shreyagarwal72.github.io/ink-portfolio/sitemap.xml
