@@ -1,834 +1,502 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vanshu Agarwal — Magic Wand Portfolio | Developer & Open-Source Builder</title>
-  <meta name="description" content="A midnight-velvet portfolio where a painted hand waves a magic wand to write 'portfolio' in shimmering gold glitter — and every click casts a spell." />
-  <meta name="keywords" content="Vanshu Agarwal, Magic Wand Portfolio, developer portfolio, Android developer India, Spectra, Petal Browser, GitSwift, GitRate, NextUp Resource, Switcher 5G" />
-  <meta name="author" content="Vanshu Agarwal" />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="theme-color" content="#0e0b1a" />
-  <meta name="geo.region" content="IN-UP" />
-  <meta name="geo.placename" content="Agra, India" />
-  <link rel="canonical" href="https://vanshu-agarwal.pages.dev/magic.html" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
-  <meta property="og:title" content="Vanshu Agarwal — Magic Wand Portfolio" />
-  <meta property="og:description" content="A painted hand writes 'portfolio' in gold glitter, and every click casts a spell." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vanshu-agarwal.pages.dev/magic.html" />
-  <meta property="og:image" content="https://vanshu-agarwal.pages.dev/og-image.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Great+Vibes&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0e0b1a;
-      --bg-2: #17122b;
-      --card: rgba(24, 18, 44, 0.78);
-      --gold: #f5d07a;
-      --gold-bright: #fff2be;
-      --gold-deep: #c9942a;
-      --text: #f6efe2;
-      --muted: #b4a9c9;
-      --accent: #a78bfa;
-      --line: rgba(245, 208, 122, 0.22);
-      --spring: cubic-bezier(.3, 1.5, .5, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      width: 100%;
-      overflow-x: hidden;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, #261b4a 0%, transparent 65%),
-        radial-gradient(ellipse 60% 50% at 85% 85%, #1c2448 0%, transparent 60%),
-        var(--bg);
-      color: var(--text);
-      font-family: 'Satoshi', system-ui, -apple-system, sans-serif;
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Full-screen starfield + spell glitter canvas */
-    #spell-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 60;
-    }
-
-    /* Painted hand + magic wand cursor/actor */
-    #wand-wrap {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 0;
-      pointer-events: none;
-      z-index: 75;
-      will-change: transform;
-      transition: opacity 0.3s ease;
-    }
-    #wand-svg {
-      position: absolute;
-      left: -6px;
-      top: -6px;
-      width: 130px;
-      height: auto;
-      transform-origin: 6px 6px;
-      filter: drop-shadow(0 8px 18px rgba(245, 208, 122, 0.35));
-    }
-    @media (max-width: 640px) {
-      #wand-svg { width: 92px; }
-    }
-
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px clamp(20px, 5vw, 56px);
-      transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
-      border-bottom: 1px solid transparent;
-    }
-    nav.scrolled {
-      background: rgba(14, 11, 26, 0.8);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom-color: var(--line);
-    }
-    .nav-logo {
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      text-decoration: none;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .nav-links a:hover { color: var(--gold-bright); }
-    @media (max-width: 780px) { .nav-links { display: none; } }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-family: 'Satoshi', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.25s var(--spring), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 50%, var(--gold-deep) 100%);
-      color: #161026;
-      border: none;
-      box-shadow: 0 8px 26px rgba(245, 208, 122, 0.28);
-    }
-    .btn-gold:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 12px 34px rgba(245, 208, 122, 0.48);
-    }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--gold);
-      border: 1.5px solid var(--line);
-    }
-    .btn-ghost:hover {
-      border-color: var(--gold);
-      background: rgba(245, 208, 122, 0.1);
-      transform: translateY(-2px);
-    }
-    .btn-nav { padding: 9px 18px; font-size: 13px; }
-
-    /* Sections */
-    main { position: relative; z-index: 10; }
-    section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 5vw, 48px);
-    }
-
-    .kicker {
-      font-family: 'Cinzel', serif;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-
-    .sec-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(38px, 5.8vw, 62px);
-      font-weight: 700;
-      line-height: 1.08;
-      margin-bottom: 20px;
-      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 65%, var(--gold-deep) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.shown {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Hero */
-    #hero {
-      max-width: 100%;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 108px 20px 80px;
-      position: relative;
-    }
-    .hero-hi {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(26px, 3.8vw, 38px);
-      color: var(--gold-bright);
-      letter-spacing: 0.03em;
-      margin-bottom: -8px;
-      opacity: 0.92;
-    }
-    #gold-word-svg {
-      width: min(860px, 94vw);
-      height: auto;
-      overflow: visible;
-      filter: drop-shadow(0 0 22px rgba(245, 208, 122, 0.35));
-    }
-    .hero-headline {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(28px, 4.4vw, 48px);
-      font-weight: 500;
-      line-height: 1.12;
-      margin-top: 8px;
-      color: var(--text);
-    }
-    .hero-headline em { font-style: italic; color: var(--gold); }
-    .hero-subline {
-      max-width: 520px;
-      font-size: clamp(15px, 2vw, 17px);
-      line-height: 1.6;
-      color: var(--muted);
-      margin-top: 14px;
-    }
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 28px;
-    }
-    .hero-hint {
-      position: absolute;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: 'Cinzel', serif;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    @media (max-width: 640px) {
-      .hero-hint { font-size: 10px; white-space: normal; width: 88%; text-align: center; }
-    }
-
-    /* About */
-    #about {
-      padding-top: clamp(90px, 12vw, 150px);
-      padding-bottom: clamp(70px, 10vw, 120px);
-      max-width: 820px;
-    }
-    .about-text {
-      font-size: clamp(17px, 2.1vw, 20px);
-      line-height: 1.7;
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .skill-pill {
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(245, 208, 122, 0.06);
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--gold-bright);
-    }
-
-    /* Process */
-    #process {
-      padding-top: clamp(70px, 9vw, 120px);
-      padding-bottom: clamp(80px, 10vw, 130px);
-    }
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-      margin-top: 38px;
-    }
-    @media (max-width: 900px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
-    .step-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px 22px;
-      backdrop-filter: blur(8px);
-      transition: border-color 0.25s ease, transform 0.3s var(--spring);
-    }
-    .step-card:hover {
-      border-color: var(--gold);
-      transform: translateY(-5px);
-    }
-    .step-num {
-      font-family: 'Cinzel', serif;
-      font-size: 30px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .step-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .step-line {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-
-    /* Work */
-    #work {
-      padding-top: clamp(70px, 9vw, 120px);
-      padding-bottom: clamp(80px, 10vw, 130px);
-    }
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-      margin-top: 40px;
-    }
-    @media (max-width: 960px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .work-grid { grid-template-columns: 1fr; } }
-    .work-card {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 12px 20px;
-      backdrop-filter: blur(8px);
-      transition: transform 0.35s var(--spring), border-color 0.25s ease, box-shadow 0.3s ease;
-    }
-    .work-card:hover {
-      transform: translateY(-7px);
-      border-color: var(--gold);
-      box-shadow: 0 18px 40px rgba(245, 208, 122, 0.14);
-    }
-    .work-card img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border-radius: 8px;
-      display: block;
-      margin-bottom: 14px;
-    }
-    .work-custom-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      background: radial-gradient(circle at 30% 25%, #2e49b8 0%, #161822 68%, #0f1016 100%);
-    }
-    .gs-hero {
-      width: 44%;
-      aspect-ratio: 1 / 1;
-      border-radius: 26%;
-      background: linear-gradient(145deg, #252936 0%, #151720 100%);
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55), inset 0 2px 2px rgba(255, 255, 255, 0.14);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .gs-hero svg { width: 58%; height: 58%; filter: drop-shadow(0 0 10px rgba(74, 125, 255, 0.55)); }
-    .pb-thumb { background: radial-gradient(circle at 28% 22%, #2a8a69 0%, #1f6f54 45%, #e8dfd0 130%); }
-    .pb-hero { width: 58%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .pb-emblem {
-      width: 62px; height: 62px; border-radius: 50%;
-      background: linear-gradient(145deg, rgba(255,253,248,0.92), rgba(226,238,232,0.72));
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pb-emblem svg { width: 62%; height: 62%; }
-    .pb-bar {
-      width: 100%; height: 20px; border-radius: 999px;
-      background: rgba(246,242,233,0.92);
-      display: flex; align-items: center; gap: 6px; padding: 0 10px;
-    }
-    .pb-bar span { height: 6px; border-radius: 999px; background: rgba(31,111,84,0.28); }
-    .pb-bar span:first-child { width: 6px; background: #ff5a36; opacity: 0.7; }
-    .pb-bar span:last-child { flex: 1; max-width: 64%; }
-    .work-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--gold-bright);
-    }
-    .work-line {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Contact */
-    #contact {
-      padding-top: clamp(80px, 11vw, 140px);
-      padding-bottom: clamp(100px, 13vw, 160px);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 26px;
-      margin-top: 32px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-    }
-    .contact-links a {
-      color: var(--gold);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
-    }
-    .contact-links a:hover { border-bottom-color: var(--gold); }
-
-    footer {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 26px clamp(20px, 5vw, 48px) 44px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    footer a { color: var(--gold); text-decoration: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      #wand-wrap { display: none !important; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanshu Agarwal — Magic Wand Portfolio | Developer &amp; Open-Source Builder</title>
+<meta name="description" content="A gold wand writes 'portfolio' in glitter, and every click casts a spell. Android apps, browsers and tools by Vanshu Agarwal.">
+<meta name="author" content="Vanshu Agarwal">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://vanshu-agarwal.pages.dev/magic.html">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:title" content="Vanshu Agarwal — Magic Wand Portfolio">
+<meta property="og:description" content="A gold wand writes 'portfolio' in glitter, and every click casts a spell.">
+<meta property="og:image" content="https://vanshu-agarwal.pages.dev/og-image.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style>
+:root{--ink:#1d1a3a;--muted:#5f5b78;--gold:#f0cd84;--deep:#946317;--line:#c99a4a;--berry:#b04a72;--spring:cubic-bezier(.3,1.5,.5,1);--smooth:cubic-bezier(.2,.8,.2,1);--serif:'Instrument Serif',Georgia,serif;--pad:clamp(26px,6vw,104px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{background:#fff;color:var(--ink);overflow-x:hidden;overflow-x:clip}
+body{font-family:'Satoshi',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;position:relative}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--deep);outline-offset:4px}
+canvas{position:fixed;left:0;top:0;pointer-events:none}
+#back{z-index:1}#front{z-index:30}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h2{font-size:clamp(42px,6.2vw,88px);line-height:1.02;letter-spacing:-.015em;text-wrap:balance;max-width:14ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;background:var(--gold);color:var(--ink);font:700 15px 'Satoshi',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .35s var(--spring),box-shadow .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(240,205,132,.75)}
+.btn.ghost{background:transparent;border-color:var(--line)}
+nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad);transition:background .3s}
+nav.scrolled{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.logo{font:400 26px/1 var(--serif);text-decoration:none}
+.links{display:flex;gap:30px;font:400 18px var(--serif)}
+.links a{text-decoration:none}.links a:hover,.text-link:hover{color:var(--deep)}
+#hero{height:100svh;min-height:560px;display:flex;flex-direction:column;padding:72px 0 3svh;position:relative}
+.hi{font:400 clamp(22px,2.2vw,31px) var(--serif);padding:0 var(--pad)}
+#wordbox{flex:0 1 min(27vw,45svh);min-height:110px;width:100%}
+.lane{flex:1 0 62px}
+.headblock{padding-left:var(--pad);max-width:calc(58vw + var(--pad));position:relative;z-index:12}
+h1{font-size:clamp(38px,min(4.6vw,8svh),72px);line-height:1}
+.short{font-size:17px;color:var(--muted);max-width:44ch;margin:10px 0 16px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.intro{opacity:0;transform:translateY(22px);transition:opacity .8s var(--smooth),transform .8s var(--smooth)}
+.intro.on{opacity:1;transform:none}
+#hand{position:absolute;height:min(64svh,56vw);aspect-ratio:3/4;right:-3vw;bottom:-9svh;transform-origin:92% 96%;pointer-events:none;z-index:11}
+#hand svg,#mini svg{width:100%;height:100%;display:block;overflow:visible}
+#mini{position:fixed;left:0;top:0;height:215px;width:161px;pointer-events:none;z-index:50;opacity:0;transition:opacity .25s}
+body.wandcursor,body.wandcursor *{cursor:none!important}
+main>section:not(#hero){position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:110px clamp(30px,5vw,60px)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--smooth),transform .9s var(--smooth)}
+.reveal.on{opacity:1;transform:none}
+.about{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:52ch;margin-top:24px}
+#sky{position:relative;height:clamp(300px,32vw,400px);margin-top:56px;list-style:none}
+#sky>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sky line{stroke:var(--line);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s}
+#sky.on line{stroke-dashoffset:0}
+#sky li{position:absolute;width:0;height:0}
+.star{position:absolute;width:38px;height:40px;left:-19px;top:-20px;opacity:0;transform:scale(.3);transition:opacity .4s,transform .5s var(--spring)}
+#sky.on .star{opacity:1;transform:none}
+#sky.on li:hover .star{transform:scale(1.35) rotate(72deg);transition-delay:0s!important}
+.label{position:absolute;top:26px;left:-52px;width:104px;text-align:center;font:400 19px/1.1 var(--serif);opacity:0;transition:opacity .5s}
+#sky.on .label{opacity:1}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px;margin-top:56px}
+.four svg{width:76px;height:76px;display:block;margin-bottom:14px;overflow:visible}
+.lit{opacity:0;transition:opacity 1s,filter 1s}
+.four .on .lit{opacity:1;filter:drop-shadow(0 0 7px rgba(242,203,112,.9))}
+.four h3{font-size:clamp(32px,3vw,42px)}
+.four p{color:var(--muted);max-width:25ch}
+.lead{color:var(--muted);margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 44px;margin-top:64px;align-items:start}
+.mirror{display:block;text-decoration:none;text-align:center;outline-offset:8px}
+.mirror:nth-child(3n+2){margin-top:56px}
+.frame{position:relative;padding:9px;border-radius:48% 48% 22px 22px/40% 40% 22px 22px;background:linear-gradient(140deg,#fff0c4,#c08a35,#f6d993,#94651f,#f3d083,#a87527);box-shadow:0 18px 40px rgba(157,135,224,.28);transition:transform .5s var(--spring),box-shadow .5s}
+.orn{position:absolute;width:104px;height:42px;left:50%;top:-25px;margin-left:-52px;z-index:2}
+.glass{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:47% 47% 15px 15px/39% 39% 15px 15px;background:#f4f1fb}
+.glass img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+@property --hole{syntax:'<percentage>';inherits:false;initial-value:0%}
+.mist{position:absolute;inset:0;--hole:0%;transition:--hole 1s var(--smooth);
+background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%),radial-gradient(circle at 20% 30%,rgba(196,180,244,.94),transparent 55%),radial-gradient(circle at 80% 25%,rgba(170,232,230,.92),transparent 55%),radial-gradient(circle at 55% 85%,rgba(248,190,214,.92),transparent 60%),rgba(236,233,250,.82);
+-webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent calc(var(--hole) - 12%),#000 var(--hole));mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent calc(var(--hole) - 12%),#000 var(--hole))}
+.mirror:hover .mist,.mirror:focus-visible .mist,.mirror.clear .mist{--hole:155%}
+.mirror:hover .frame,.mirror:focus-visible .frame{transform:translateY(-8px);box-shadow:0 18px 46px rgba(240,205,132,.85)}
+.mirror h3{font-size:clamp(27px,2.4vw,34px);margin-top:18px}
+.mirror p{color:var(--muted);font-size:15px;max-width:32ch;margin:0 auto}
+#contact{text-align:center}
+#contact h2{margin:0 auto}
+form{display:flex;gap:8px;max-width:660px;margin:44px auto 0;padding:8px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 16px 40px rgba(157,135,224,.2)}
+input{flex:1;min-width:0;border:0;background:transparent;padding:0 18px;min-height:46px;font:400 22px var(--serif);color:var(--ink)}
+#msg{color:var(--berry);min-height:1.6em;margin-top:14px}
+.two{display:flex;justify-content:center;flex-wrap:wrap;gap:32px;margin-top:20px;font:400 22px var(--serif)}
+footer{position:relative;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:28px var(--pad) 40px;font-size:13px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){.links{display:none}.four{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.mirror:nth-child(3n+2){margin-top:0}}
+@media(max-width:700px){
+#hero{min-height:640px}#wordbox{flex:0 0 30vw;min-height:0}.lane{flex:0 0 26px}
+.headblock{max-width:100%;padding-right:var(--pad)}h1{font-size:clamp(34px,10vw,44px)}.short{font-size:16px}
+#hand{right:-6vw;height:var(--handh,300px)}#mini{height:150px;width:112px}
+main>section:not(#hero){padding:80px 30px}
+#sky{height:520px}.label{font-size:17px;left:-46px;width:92px}
+form{flex-direction:column;border-radius:28px}input{text-align:center;width:100%}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}#mini{display:none}.intro,.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <canvas id="spell-canvas" aria-hidden="true"></canvas>
+<canvas id="back" aria-hidden="true"></canvas>
+<canvas id="front" aria-hidden="true"></canvas>
+<div id="mini" aria-hidden="true"></div>
 
-  <!-- Painted hand holding a magic wand -->
-  <div id="wand-wrap" aria-hidden="true">
-    <svg id="wand-svg" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="goldTip" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fff6cc" />
-          <stop offset="50%" stop-color="#f5d07a" />
-          <stop offset="100%" stop-color="#b88422" />
-        </linearGradient>
-        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f0c8a8" />
-          <stop offset="100%" stop-color="#c99372" />
-        </linearGradient>
-      </defs>
-      <!-- Wand shaft -->
-      <line x1="8" y1="8" x2="112" y2="68" stroke="#2c1d18" stroke-width="8" stroke-linecap="round" />
-      <line x1="8" y1="8" x2="26" y2="18.5" stroke="url(#goldTip)" stroke-width="8" stroke-linecap="round" />
-      <!-- Painted star glow at tip -->
-      <circle cx="8" cy="8" r="10" fill="url(#goldTip)" opacity="0.45" />
-      <path d="M8 -3 L10.5 5.5 L19 8 L10.5 10.5 L8 19 L5.5 10.5 L-3 8 L5.5 5.5 Z" fill="#fff6cc" />
-      <!-- Stylized painted hand gripping wand -->
-      <path d="M98 52 C110 44, 128 46, 140 58 L168 82 C175 88, 174 100, 165 106 L146 112 C136 114, 126 106, 118 96 L96 76 C90 69, 90 58, 98 52 Z" fill="url(#skin)" stroke="#7a4c36" stroke-width="2" />
-      <path d="M95 62 C102 58, 112 62, 114 70" fill="none" stroke="#8a5a42" stroke-width="2" stroke-linecap="round" />
-      <path d="M105 56 C113 52, 122 57, 124 65" fill="none" stroke="#8a5a42" stroke-width="2" stroke-linecap="round" />
-      <!-- Sleeve cuff -->
-      <path d="M138 92 L162 72 L180 96 L154 118 Z" fill="#221942" stroke="#f5d07a" stroke-width="2" />
-    </svg>
+<nav id="nav">
+  <a class="logo" href="#hero">vanshu</a>
+  <div class="links"><a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="#contact">Let's talk</a>
+</nav>
+
+<main>
+<section id="hero">
+  <p class="hi intro">hi, i'm Vanshu</p>
+  <div id="wordbox" role="img" aria-label="portfolio, written in gold glitter"></div>
+  <div class="lane"></div>
+  <div class="headblock">
+    <h1 class="intro">I craft apps that<br>feel like magic.</h1>
+    <p class="short intro">Developer and open-source builder from Agra, India. Expressive Android apps, fast browsers, and tools built with care.</p>
+    <div class="ctas intro"><a class="btn" href="#work">See my work</a><button class="btn ghost" id="spell" type="button">Cast a spell</button></div>
   </div>
+  <div id="hand" aria-hidden="true"></div>
+</section>
 
-  <!-- Navigation -->
-  <nav id="nav">
-    <a class="nav-logo" href="#hero">VANSHU</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#process">Process</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
-      <a href="pencil.html" title="Switch to Pencil Portfolio">Pencil ✎</a>
-      <a href="ink.html" title="Switch to Ink Portfolio">Ink ✒</a>
-    </div>
-    <a class="btn btn-gold btn-nav" href="#contact">Cast a hello ✦</a>
-  </nav>
+<section id="about">
+  <h2 class="reveal">Part developer, part wizard, fully caffeinated.</h2>
+  <p class="about reveal">I'm Vanshu Agarwal. I build Material 3 Expressive Android apps, fast mobile browsers and web tools. Through NextUp Studio, I blend clean engineering with tactile, memorable interfaces.</p>
+  <ul id="sky"><svg aria-hidden="true"></svg></ul>
+</section>
 
-  <main>
-    <!-- HERO -->
-    <section id="hero">
-      <div class="hero-hi">hi, i'm Vanshu</div>
-      <svg id="gold-word-svg" viewBox="0 0 820 210" role="img" aria-label="portfolio, written in gold glitter">
-        <defs>
-          <linearGradient id="glitterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#c9942a" />
-            <stop offset="30%" stop-color="#fff4c2" />
-            <stop offset="55%" stop-color="#f5d07a" />
-            <stop offset="80%" stop-color="#fff8d6" />
-            <stop offset="100%" stop-color="#b88422" />
-          </linearGradient>
-        </defs>
-        <text id="gold-word-text" x="410" y="148" text-anchor="middle"
-          font-family="'Great Vibes', cursive" font-size="172"
-          fill="url(#glitterGrad)" fill-opacity="0"
-          stroke="url(#glitterGrad)" stroke-width="2.5"
-          stroke-dasharray="1400" stroke-dashoffset="1400">portfolio</text>
-      </svg>
-      <h1 class="hero-headline reveal">I craft apps that feel like <em>magic.</em></h1>
-      <p class="hero-subline reveal">Developer &amp; open-source builder from Agra, India. Expressive Android apps, fast browsers, and tools built with care.</p>
-      <div class="hero-ctas reveal">
-        <a class="btn btn-gold" href="#work">See my work ✦</a>
-        <a class="btn btn-ghost" href="#contact">Let's talk ↗</a>
-      </div>
-      <div class="hero-hint reveal">click anywhere to cast a gold glitter spell ✦</div>
-    </section>
+<section id="process">
+  <h2 class="reveal">Talk, sketch, build, launch.</h2>
+  <div class="four" id="steps"></div>
+</section>
 
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="kicker reveal">✦ ABOUT ME</div>
-      <h2 class="sec-title reveal">Part developer, part wizard, fully caffeinated.</h2>
-      <p class="about-text reveal">
-        I'm Vanshu Agarwal, a developer and open-source creator building Material 3 Expressive Android apps, fast mobile browsers, and web utilities. Through NextUp Studio, I love blending clean engineering with tactile, memorable interfaces.
-      </p>
-      <div class="skills-list reveal">
-        <span class="skill-pill">Android (Kotlin)</span>
-        <span class="skill-pill">Material 3 Expressive</span>
-        <span class="skill-pill">Rust &amp; GeckoView</span>
-        <span class="skill-pill">Web Apps</span>
-        <span class="skill-pill">Open Source</span>
-        <span class="skill-pill">UI/UX Design</span>
-        <span class="skill-pill">Creative Editing</span>
-      </div>
-    </section>
+<section id="work">
+  <h2 class="reveal">Things I've made.</h2>
+  <p class="lead reveal">Six magic mirrors. Touch one with the wand and the mist clears.</p>
+  <div class="grid" id="grid"></div>
+</section>
 
-    <!-- PROCESS -->
-    <section id="process">
-      <div class="kicker reveal">✦ HOW I BUILD</div>
-      <h2 class="sec-title reveal">Summon, sketch, craft, launch.</h2>
-      <div class="steps-grid">
-        <div class="step-card reveal"><div class="step-num">01</div><div class="step-title">Talk</div><p class="step-line">We align on the idea, goals, and what makes it feel right.</p></div>
-        <div class="step-card reveal"><div class="step-num">02</div><div class="step-title">Sketch</div><p class="step-line">Quick wireframes, interactions, and expressive UI direction.</p></div>
-        <div class="step-card reveal"><div class="step-num">03</div><div class="step-title">Build</div><p class="step-line">Clean Kotlin, Rust, or web code shipped iteratively.</p></div>
-        <div class="step-card reveal"><div class="step-num">04</div><div class="step-title">Launch</div><p class="step-line">Polished releases, open-source docs, and continuous tuning.</p></div>
-      </div>
-    </section>
+<section id="contact">
+  <h2 class="reveal">Let's make something unforgettable.</h2>
+  <form id="wish" novalidate>
+    <label class="sr" for="w">Your wish</label>
+    <input id="w" autocomplete="off" placeholder="I wish for a website that…">
+    <button class="btn">Make a wish</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <div class="two"><a class="text-link" href="https://t.me/hereyourchampion" target="_blank" rel="noopener">@hereyourchampion</a><a class="text-link" id="mail">email me</a></div>
+</section>
+</main>
 
-    <!-- WORK -->
-    <section id="work">
-      <div class="kicker reveal">✦ SELECTED WORK</div>
-      <h2 class="sec-title reveal">Things I've conjured.</h2>
-      <div class="work-grid" id="work-grid"></div>
-    </section>
+<footer><span>© Vanshu, built with Claude and a little magic</span><a href="index.html">Switch edition</a><span>click anywhere to cast a spell</span></footer>
 
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="kicker reveal">✦ CONTACT</div>
-      <h2 class="sec-title reveal">Let's make something unforgettable.</h2>
-      <a class="btn btn-gold" href="https://t.me/hereyourchampion" target="_blank" rel="noopener noreferrer" style="font-size:18px;padding:16px 34px;margin-top:16px;">say hi to Vanshu ↗</a>
-      <div class="contact-links reveal">
-        <a href="https://t.me/hereyourchampion" target="_blank" rel="noopener noreferrer">@hereyourchampion</a>
-        <a href="https://vanshubhai.vercel.app" target="_blank" rel="noopener noreferrer">vanshubhai.vercel.app ↗</a>
-        <a href="mailto:hereyourchampion@gmail.com">hereyourchampion@gmail.com</a>
-      </div>
-    </section>
-  </main>
+<script>
+/* ---------- your content ---------- */
+const NAME = 'Vanshu';
+const EMAIL = 'hereyourchampion@gmail.com';
+const WORK = [ // image, name, link, line
+  ['assets/work/spectra.jpg','Spectra','https://spectra-tweaker.pages.dev/','Material 3 Expressive Android tweak and utility suite.'],
+  ['assets/work/petal-browser.jpg','Petal Browser','https://petal-browser.pages.dev/','Material 3 Expressive browser for Android.'],
+  ['assets/work/gitswift.jpg','GitSwift','https://gitswift.pages.dev/','Fast GitHub client for Android: PRs, Actions and APKs.'],
+  ['assets/work/gitrate.jpg','GitRate','https://gitrate.pages.dev/','Community ratings and reviews for GitHub and F-Droid.'],
+  ['assets/work/nextup-resource.jpg','NextUp Resource','https://nextup-resource.vercel.app/','Creative resource hub for the NextUp Studio community.'],
+  ['assets/work/switcher5g.jpg','Switcher 5G','https://switcher5g.pages.dev/','5G network mode tweaker for Android.']
+];
+const SKILLS = ['Android (Kotlin)','Material 3 Expressive','Rust & GeckoView','Web apps','Open source','UI/UX design','Creative editing'];
+const STEPS = [['Talk','We align on the idea and what makes it feel right.'],['Sketch','Quick wireframes, motion and an expressive direction.'],['Build','Clean Kotlin, Rust or web code, shipped in rounds.'],['Launch','Polished releases, open docs and ongoing tuning.']];
+const SHAPES = ['portfolio','*crown','vanshu','*heart']; // * = a drawing
+/* The wand is drawn in code. TIP is where its tip sits, as a fraction of the 1350 x 1800 picture. */
+const TIP_X = 265/1350, TIP_Y = 168/1800;
 
-  <footer>
-    <span>© Vanshu Agarwal · Magic Wand Edition</span>
-    <a href="index.html">Switch edition ↑</a>
-  </footer>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const rnd = (a,b) => a + Math.random()*(b-a), clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const gauss = () => (Math.random()+Math.random()+Math.random()-1.5)/1.5;
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => innerWidth <= 700;
 
-  <script>
-    const WORK = [
-      { name: 'Spectra', line: 'Material 3 Expressive Android tweak & utility suite.', link: 'https://spectra-tweaker.pages.dev/', img: 'assets/work/spectra.jpg' },
-      { name: 'Petal Browser', line: 'Material 3 Expressive browser for Android.', link: 'https://petal-browser.pages.dev/',
-        customHtml: `<div class="work-custom-thumb pb-thumb" aria-hidden="true"><div class="pb-hero"><div class="pb-emblem"><svg viewBox="0 0 64 64" fill="none"><path d="M32 10 C42 20 44 36 32 52 C20 36 22 20 32 10 Z" fill="#1f6f54"/><path d="M12 30 C24 22 36 30 32 52 C18 48 10 40 12 30 Z" fill="#2d9471" opacity="0.78"/><path d="M52 30 C40 22 28 30 32 52 C46 48 54 40 52 30 Z" fill="#2d9471" opacity="0.78"/><circle cx="32" cy="36" r="5" fill="#f6f2e9"/></svg></div><div class="pb-bar"><span></span><span></span></div></div></div>` },
-      { name: 'GitSwift', line: 'Fast GitHub client for Android — PRs, Actions & APKs.', link: 'https://gitswift.pages.dev',
-        customHtml: `<div class="work-custom-thumb" aria-hidden="true"><div class="gs-hero"><svg viewBox="0 0 64 64" fill="none"><path d="M18 16 V48 M18 32 C18 22, 46 28, 46 18 V44" stroke="url(#gs-gm)" stroke-width="5.5" stroke-linecap="round"/><circle cx="18" cy="16" r="6" fill="#eef3ff"/><circle cx="18" cy="48" r="6" fill="#4f7cff"/><circle cx="46" cy="16" r="6" fill="#7aa0ff"/><defs><linearGradient id="gs-gm" x1="18" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#eef3ff"/><stop offset="1" stop-color="#3a63e8"/></linearGradient></defs></svg></div></div>` },
-      { name: 'GitRate', line: 'Community ratings & reviews explorer for GitHub & F-Droid.', link: 'https://gitrate.pages.dev/', img: 'assets/work/gitrate.jpg' },
-      { name: 'NextUp Resource', line: 'Creative resource hub built for the NextUp Studio community.', link: 'https://nextup-resource.vercel.app', img: 'assets/work/nextup-resource.jpg' },
-      { name: 'Switcher 5G', line: 'Material 3 Expressive 5G network mode tweaker for Android.', link: 'https://switcher5g.pages.dev/', img: 'assets/work/switcher5g.jpg' }
-    ];
+/* ---------- wand drawing ---------- */
+function wandSVG(id){
+  const T=[265,168], E=[1190,1625], dx=E[0]-T[0], dy=E[1]-T[1], L=Math.hypot(dx,dy), n=[-dy/L,dx/L];
+  const at=(u,o=0)=>[T[0]+dx*u+n[0]*o, T[1]+dy*u+n[1]*o];
+  const P=a=>a.map(v=>v.toFixed(1)).join(' ');
+  const wid=u=>5+28*u;
+  const shaft=`M${P(at(0))}L${P(at(.8,wid(.8)))}L${P(at(.8,-wid(.8)))}Z`;
+  const vine=ph=>{let d='';for(let i=0;i<=90;i++){const u=.45+.36*i/90;d+=(i?'L':'M')+P(at(u,Math.sin(i/90*Math.PI*7+ph)*(wid(u)+9)))}return d};
+  const leaf=(u,s)=>{const a=at(u,s*wid(u)), b=at(u-.055,s*(wid(u)+62)), c=at(u-.04,s*(wid(u)+8)), d=at(u+.005,s*(wid(u)+56));return `<path d="M${P(a)}Q${P(d)} ${P(b)}Q${P(c)} ${P(a)}Z" fill="url(#g${id})" stroke="#94651f" stroke-width="2"/>`};
+  const gem=(u,r,col='#3558c9')=>{const [x,y]=at(u);return `<g transform="translate(${x} ${y}) rotate(-32)"><ellipse rx="${r*1.35}" ry="${r*1.5}" fill="url(#g${id})"/><path d="M0 ${-r*1.15}L${r} 0L0 ${r*1.15}L${-r} 0Z" fill="${col}"/><path d="M0 ${-r*1.15}L${r*.35} 0L0 ${r*.3}L${-r} 0Z" fill="#fff" opacity=".45"/></g>`};
+  const rib=(d,o)=>`<path d="${d}" fill="#efb3c4" opacity="${o}" stroke="#e58aa3" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 1350 1800"><defs><linearGradient id="g${id}" gradientUnits="userSpaceOnUse" x1="520" y1="700" x2="640" y2="620" spreadMethod="reflect"><stop offset="0" stop-color="#fff0c4"/><stop offset=".25" stop-color="#f3d083"/><stop offset=".55" stop-color="#c08a35"/><stop offset=".8" stop-color="#94651f"/><stop offset="1" stop-color="#f6d993"/></linearGradient></defs>
+  ${rib('M1120 1520C1090 1640 1180 1700 1170 1850L1250 1840C1240 1690 1190 1630 1165 1515Z',.72)}${rib('M1130 1525C1230 1540 1270 1660 1420 1690L1400 1775C1250 1730 1220 1600 1125 1560Z',.82)}
+  <path d="${shaft}" fill="url(#g${id})" stroke="#94651f" stroke-width="2.5"/>
+  <path d="M${P(at(.8))}L${P(at(1))}" stroke="url(#g${id})" stroke-width="78" stroke-linecap="round"/>
+  ${[.82,.855,.95,.985].map(u=>`<path d="M${P(at(u,44))}L${P(at(u,-44))}" stroke="#f6d993" stroke-width="13" stroke-linecap="round"/>`).join('')}
+  ${[.885,.915].map(u=>`<path d="M${P(at(u-.02,38))}Q${P(at(u+.025))} ${P(at(u-.02,-38))}" fill="none" stroke="#fff0c4" stroke-width="5"/>`).join('')}
+  <circle cx="${at(1.02)[0]}" cy="${at(1.02)[1]}" r="58" fill="url(#g${id})" stroke="#94651f" stroke-width="3"/>
+  <path d="${vine(0)}" fill="none" stroke="url(#g${id})" stroke-width="11" stroke-linecap="round"/><path d="${vine(Math.PI)}" fill="none" stroke="#c08a35" stroke-width="5"/>
+  ${leaf(.52,1)}${leaf(.62,-1)}${leaf(.73,1)}${gem(.34,14)}${gem(.57,19)}${gem(.805,30)}${gem(1.02,27)}${gem(.18,9)}
+  <ellipse cx="1140" cy="1547" rx="52" ry="30" transform="rotate(-32 1140 1547)" fill="#e58aa3"/>
+  <path d="M${P(at(0,-1))}l-15 -15" stroke="#f3d083" stroke-width="12" stroke-linecap="round"/><circle cx="${T[0]}" cy="${T[1]}" r="15" fill="#fff6d2" stroke="#dc9a30" stroke-width="6"/></svg>`;
+}
+const hand=$('#hand'), mini=$('#mini');
+hand.innerHTML=wandSVG('a'); mini.innerHTML=wandSVG('b');
 
-    const workGrid = document.getElementById('work-grid');
-    WORK.forEach(w => {
-      const a = document.createElement('a');
-      a.className = 'work-card reveal';
-      a.href = w.link;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.innerHTML = `
-        ${w.customHtml ? w.customHtml : `<img src="${w.img}" alt="Screenshot of ${w.name}" loading="lazy" />`}
-        <div class="work-name">${w.name}</div>
-        <p class="work-line">${w.line}</p>
-      `;
-      workGrid.appendChild(a);
-    });
+/* ---------- content ---------- */
+const starPath='M50 6c4 0 6 3 8 7l8 18c1 2 3 3 5 4l19 2c8 1 10 8 5 13L80 64c-2 2-2 4-2 6l5 19c2 8-4 12-11 8L55 87c-3-2-6-2-9 0L29 97c-7 4-13 0-11-8l4-19c1-2 0-4-1-6L6 50C1 45 3 38 11 37l19-2c2-1 4-2 5-4l8-18c1-4 3-7 7-7Z';
+const SC=['#e0a93c','#e58aa3','#4fb7ba','#9d87e0'];
+const sky=$('#sky');
+SKILLS.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<svg class="star" viewBox="0 0 100 104" style="transition-delay:${i*.22}s" aria-hidden="true"><path d="${starPath}" fill="${SC[i%4]}"/></svg><span class="label" style="transition-delay:${i*.22}s"></span>`;li.lastChild.textContent=s;sky.appendChild(li)});
+function layoutSky(){
+  const d=[[8,60],[22,16],[37,66],[51,24],[65,72],[78,20],[90,62]], m=[[24,5],[70,16],[30,30],[72,43],[26,57],[68,70],[42,85]];
+  const p=(phone()?m:d).slice(0,SKILLS.length);
+  sky.querySelectorAll('li').forEach((li,i)=>{li.style.left=p[i][0]+'%';li.style.top=p[i][1]+'%'});
+  sky.firstElementChild.innerHTML=p.slice(1).map((q,i)=>`<line x1="${p[i][0]}%" y1="${p[i][1]}%" x2="${q[0]}%" y2="${q[1]}%" pathLength="1" style="transition-delay:${i*.22+.25}s"/>`).join('');
+}
+const MOONS=['M50 4A46 46 0 0 1 50 96A64 64 0 0 0 50 4Z','M50 4A46 46 0 0 1 50 96Z','M50 4A46 46 0 0 1 50 96A62 62 0 0 1 50 4Z','M50 4A46 46 0 0 1 50 96A46 46 0 0 1 50 4Z'];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<div class="reveal" style="transition-delay:${i*.2}s"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#eeebf8" stroke="#c99a4a"/><path class="lit" style="transition-delay:${i*.3+.3}s" d="${MOONS[i]}" fill="#f2cb70"/></svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const JEWEL=['#3558c9','#c94f7c','#2f9c97'];
+$('#grid').innerHTML=WORK.map(([img,name,link,line],i)=>`<a class="mirror reveal" href="${link}" target="_blank" rel="noopener"><div class="frame"><svg class="orn" viewBox="0 0 104 42" aria-hidden="true"><path d="M40 30C24 40 4 34 10 22C14 15 24 20 19 25M64 30C80 40 100 34 94 22C90 15 80 20 85 25" fill="none" stroke="#c08a35" stroke-width="3.5" stroke-linecap="round"/><path d="M52 3L68 21L52 39L36 21Z" fill="${JEWEL[i%3]}" stroke="#f3d083" stroke-width="4"/><path d="M52 7L59 21L52 24L40 21Z" fill="#fff" opacity=".45"/></svg><div class="glass"><img src="${img}" alt="Screenshot of ${name}"><div class="mist"></div></div></div><h3>${name}</h3><p>${line}</p></a>`).join('');
 
-    // Scroll reveal
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('shown'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/* ---------- reveals ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});
+$$('.reveal,#sky').forEach(e=>io.observe(e));
+if(matchMedia('(hover: none)').matches){
+  const mid=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('clear',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});
+  $$('.mirror').forEach(m=>mid.observe(m));
+}
 
-    window.addEventListener('scroll', () => {
-      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 36);
-    }, { passive: true });
+/* ---------- glitter sprites (made once) ---------- */
+const COLORS=['#f2c14e','#dc9a30','#b9751c','#f6d88c','#e88aa6','#a48be6'];
+const pick=()=>Math.random()<.8?(Math.random()*4|0):4+(Math.random()*2|0);
+function sprite(stops){const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);stops.forEach(s=>r.addColorStop(...s));g.fillStyle=r;g.fillRect(0,0,32,32);return c}
+const DOT=COLORS.map(c=>sprite([[0,c],[.55,c],[1,c+'00']]));
+const HOT=sprite([[0,'#fffbe8'],[.35,'#ffe9a8'],[.65,'#e9a02c'],[1,'#e9a02c00']]);
+const GLINT=COLORS.map(c=>{const s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d');g.fillStyle=c;g.beginPath();g.moveTo(16,0);g.quadraticCurveTo(17.5,14.5,32,16);g.quadraticCurveTo(17.5,17.5,16,32);g.quadraticCurveTo(14.5,17.5,0,16);g.quadraticCurveTo(14.5,14.5,16,0);g.fill();return s});
 
-    // Gold glitter starfield & spell burst canvas
-    const canvas = document.getElementById('spell-canvas');
-    const ctx = canvas.getContext('2d');
-    let W = window.innerWidth, H = window.innerHeight;
-    function resizeCanvas() {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+/* ---------- canvases and layout ---------- */
+const back=$('#back'), front=$('#front'), bx=back.getContext('2d'), fx=front.getContext('2d');
+let W,H,dpr,heroH,docH,lastW=0;
+function sizeCanvas(){
+  dpr=Math.min(2,devicePixelRatio||1);W=document.documentElement.clientWidth;H=innerHeight;
+  for(const c of [back,front]){c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
+}
+
+/* ---------- the word ---------- */
+let words=[], shape=0, wordBox, wordRange=[0,1];
+function targets(kind,count){
+  const r=$('#wordbox').getBoundingClientRect();
+  wordBox={x:0,y:r.top+scrollY,w:W,h:r.height};
+  const c=document.createElement('canvas'), bleed=30;c.width=W;c.height=Math.ceil(r.height)+bleed*2;
+  const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=g.strokeStyle='#000';
+  if(kind[0]!=='*'){
+    g.font="400 200px 'Instrument Serif', Georgia, serif";
+    const m=g.measureText(kind), asc=m.actualBoundingBoxAscent, desc=m.actualBoundingBoxDescent, wid=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;
+    const margin=parseFloat(getComputedStyle($('.hi')).paddingLeft);
+    const s=Math.min((W-margin-Math.max(20,margin*.6))/wid,(r.height-4)/(asc+desc));
+    g.font=`400 ${200*s}px 'Instrument Serif', Georgia, serif`;
+    g.lineWidth=Math.max(1,200*s*.011);
+    const x=margin+m.actualBoundingBoxLeft*s, y=bleed+2+asc*s;
+    g.fillText(kind,x,y);g.strokeText(kind,x,y);
+  }else{
+    const s=r.height/230;g.translate(W/2-(phone()?0:W*.14),bleed+r.height/2+4*s);g.scale(s,s);
+    if(kind==='*heart'){g.translate(0,6);g.fill(new Path2D('M0 92C-70 40-112 4-106-40c6-42 70-62 106-14 36-48 100-28 106 14C112 4 70 40 0 92Z'))}
+    else{
+      g.translate(0,10);g.fill(new Path2D('M-140 62L-166-44-84 8 0-92 84 8 166-44 140 62Z'));g.fillRect(-140,72,280,24);
+      for(const [x,y] of [[-166,-58],[0,-104],[166,-58]]){g.beginPath();g.arc(x,y,13,0,7);g.fill()}
+      g.globalCompositeOperation='destination-out';
+      for(const [x,y] of [[-74,36],[0,26],[74,36]]){g.beginPath();g.ellipse(x,y,11,16,0,0,7);g.fill()}
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+  }
+  const data=g.getImageData(0,0,c.width,c.height).data, inside=[];
+  for(let y=0;y<c.height;y+=2)for(let x=0;x<c.width;x+=2)if(data[(y*c.width+x)*4+3]>110)inside.push(x,y);
+  const out=new Float32Array(count*2);let lo=1e9,hi=-1e9;
+  for(let i=0;i<count;i++){const k=(Math.random()*inside.length/2|0)*2;const x=inside[k]+rnd(-1,1),y=inside[k+1]+rnd(-1,1)+wordBox.y-bleed;out[i*2]=x;out[i*2+1]=y;lo=Math.min(lo,x);hi=Math.max(hi,x)}
+  wordRange=[lo,hi];return out;
+}
+function buildWord(instant){
+  const n=phone()?4200:12500, t=targets(SHAPES[shape],n), size=phone()?[1.2,2.6]:[2,4.6];
+  words=Array.from({length:n},(_,i)=>({x:t[i*2],y:t[i*2+1],tx:t[i*2],ty:t[i*2+1],vx:0,vy:0,s:rnd(...size)*(Math.random()<.85?.85:1),c:pick(),p:rnd(0,7),f:rnd(1,3.4),g:Math.random()<.014,born:instant}));
+}
 
-    // Background ambient stars
-    const stars = Array.from({ length: 65 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.6 + 0.4,
-      a: Math.random() * Math.PI * 2,
-      s: Math.random() * 0.02 + 0.008
-    }));
+/* ---------- loose sparkles ---------- */
+const loose=[];
+function spark(x,y,vx,vy,opt={}){ // page coordinates
+  if(loose.length>=1100)loose.shift();
+  loose.push({x,y,vx,vy,life:1,d:opt.d||rnd(.012,.025),s:opt.s||rnd(2,6),c:pick(),g:Math.random()<.2,grav:opt.grav??.06});
+}
+function burst(x,y,n,v){if(REDUCED)return;for(let i=0;i<n;i++){const a=rnd(0,7),s=rnd(.2,1)*v;spark(x,y,Math.cos(a)*s,Math.sin(a)*s-1)}}
 
-    // Active glitter particles & shockwaves
-    const particles = [];
-    const rings = [];
-    const COLORS = ['#fff6cc', '#f5d07a', '#e8b546', '#c4b5fd', '#ffffff'];
+/* ---------- hand and tip ---------- */
+let mouse={x:-999,y:-999,cx:-999,cy:-999}, flick=0, lean=0, pose={r:0,y:0,x:0};
+function tipNow(){
+  const l=hand.offsetLeft,t=hand.offsetTop,w=hand.offsetWidth,h=hand.offsetHeight;
+  const px=l+w*.92,py=t+h*.96, ax=l+w*TIP_X-px, ay=t+h*TIP_Y-py, a=pose.r*Math.PI/180;
+  return {x:px+ax*Math.cos(a)-ay*Math.sin(a)+pose.x, y:py+ax*Math.sin(a)+ay*Math.cos(a)+pose.y};
+}
+function fitHand(){
+  if(!phone()){hand.style.removeProperty('--handh');return}
+  const btn=$('.ctas').getBoundingClientRect().bottom+scrollY, hh=$('#hero').offsetHeight;
+  hand.style.setProperty('--handh',clamp((hh+H*.09-btn-24)/.91,160,W*1.15)+'px');
+}
 
-    function spawnGlitter(x, y, count = 28, speed = 4.5) {
-      rings.push({ x, y, r: 4, maxR: 78, alpha: 0.9 });
-      for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = (Math.random() * 0.8 + 0.2) * speed;
-        particles.push({
-          x, y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 0.8,
-          life: 1,
-          decay: Math.random() * 0.018 + 0.014,
-          size: Math.random() * 3.8 + 1.5,
-          color: COLORS[Math.floor(Math.random() * COLORS.length)],
-          star: Math.random() > 0.45
-        });
+/* ---------- stream ---------- */
+let stream=[], lane={}, path=[];
+function buildStream(){
+  stream=Array.from({length:phone()?800:2600},()=>({u:Math.random(),v:rnd(.045,.085),o:gauss(),s:rnd(1.2,phone()?2.8:4.2),c:pick(),p:rnd(0,7),g:Math.random()<.02}));
+  const top=wordBox.y+wordBox.h, bot=$('h1').getBoundingClientRect().top+scrollY-(done?6:28);
+  lane=phone()?{y:0,half:18}:{y:(top+bot)/2,half:Math.max(8,(bot-top)/2-4)};
+}
+function bez(a,b,c,d,t){const m=1-t;return m*m*m*a+3*m*m*t*b+3*m*t*t*c+t*t*t*d}
+function makePath(tip){
+  const y=phone()?Math.min(heroH-24,tip.y+Math.max(40,(heroH-tip.y)*.45)):lane.y;
+  const x2=Math.max(W*.6,tip.x-W*.16), x3=Math.max(W*.55,tip.x-W*.24);
+  path=[];
+  for(let i=0;i<=30;i++){const t=i/30;path.push([bez(tip.x,tip.x-70,x2,x3,t),bez(tip.y,tip.y+(y-tip.y)*.7,y,y,t)])}
+  for(let i=1;i<=50;i++)path.push([x3+(-40-x3)*i/50,y]);
+}
+
+/* ---------- ribbon ---------- */
+let rib=[], ribSpecks=[], headS=0;
+function buildRibbon(){
+  docH=document.documentElement.scrollHeight;
+  const m=phone()?13:Math.max(18,(W-1180)/2+20), L=m, R=W-m, pad=phone()?70:96;
+  const box=id=>{const e=$(id);return [e.offsetTop,e.offsetTop+e.offsetHeight]};
+  const ab=box('#about'),pr=box('#process'),wk=box('#work'),ct=box('#contact');
+  const pts=[[W*.82,heroH-30]];
+  const curve=(x,y)=>{const [x0,y0]=pts[pts.length-1],mid=(y0+y)/2;for(let i=1;i<=60;i++){const t=i/60;pts.push([bez(x0,x0,x,x,t),bez(y0,mid,mid,y,t)])}};
+  const down=(x,y)=>{const y0=pts[pts.length-1][1];for(let i=1;i<=50;i++){const yy=y0+(y-y0)*i/50;pts.push([x+Math.sin(yy/90)*(phone()?2:7),yy])}};
+  [[ab,R],[pr,L],[wk,R],[ct,L]].forEach(([b,x])=>{curve(x,b[0]+pad);down(x,b[1]-pad)});
+  curve(W-m,ct[1]-70);
+  let s=0;rib=pts.map((p,i)=>{if(i)s+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]);return {x:p[0],y:p[1],s}});
+  const n=Math.min(6500,Math.round(s*(phone()?.55:1.3)));
+  let j=1;ribSpecks=Array.from({length:n},(_,i)=>{const at=s*i/n;while(j<rib.length-1&&rib[j].s<at)j++;const a=rib[j-1],b=rib[j],t=(at-a.s)/((b.s-a.s)||1),g=gauss(),sp=phone()?7:15;
+    return {x:a.x+(b.x-a.x)*t+g*g*g*sp+gauss()*4,y:a.y+(b.y-a.y)*t+gauss()*(phone()?5:9),s:at,sz:rnd(1.5,phone()?3:4.2),c:pick(),p:rnd(0,7),g:Math.random()<.015}});
+}
+function pointAt(s){let i=1;while(i<rib.length-1&&rib[i].s<s)i++;const a=rib[i-1],b=rib[i],t=clamp((s-a.s)/((b.s-a.s)||1),0,1);return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}}
+
+/* ---------- drawing ---------- */
+function stamp(c,img,x,y,s,a){c.globalAlpha=a;c.drawImage(img,x-s/2,y-s/2,s,s)}
+
+let start=0,last=0,done=false,doneAt=0,cursorMode=false;
+const skipIntro=REDUCED||scrollY>40;
+function reveal(){done=true;doneAt=performance.now();$$('.intro').forEach((e,i)=>setTimeout(()=>e.classList.add('on'),REDUCED?0:i*140))}
+
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!start){start=last=now}
+  const dt=Math.min(.05,(now-last)/1000), k=dt*60, T=(now-start)/1000, time=REDUCED?0:now/1000;last=now;
+  const sy=scrollY;
+  /* hand pose */
+  let sweep=1;
+  if(!skipIntro&&!done){
+    const inT=clamp(T/1.5,0,1), sw=clamp((T-.9)/3,0,1);sweep=ease(sw);
+    const off=(1-ease(inT))*hand.offsetHeight*.7;
+    const back2=clamp((sw-.9)/.1,0,1);
+    pose={r:sw>0?(-30+40*sweep)*(1-back2)+10*(1-sweep<.001?1-back2:1)*back2:-30*inT, x:off, y:off+(sw>0&&sw<1?Math.sin(T*22)*3:0)};
+    if(sw>=1){pose.r=0;reveal()}
+  }else{
+    const want=REDUCED?0:clamp((mouse.cx-W*.75)/W*5,-4,3);lean+=(want-lean)*.04*k;flick*=Math.pow(.9,k);
+    const target=REDUCED?0:lean+Math.sin(time*.9)*.8-flick;
+    pose.r+=(target-pose.r)*Math.min(1,.16*k);pose.x*=.8;pose.y+=((REDUCED?0:Math.sin(time*1.4)*4)-pose.y)*.1;
+  }
+  hand.style.transform=`translate(${pose.x}px,${pose.y}px) rotate(${pose.r}deg)`;
+  const tip=tipNow(), pastHero=sy>heroH*.62;
+  hand.style.opacity=pastHero&&!REDUCED?0:1;
+
+  fx.clearRect(0,0,W,H);bx.clearRect(0,0,W,H);
+  /* word */
+  if(sy<wordBox.y+wordBox.h+60){
+    const span=wordRange[1]-wordRange[0]||1, mx=mouse.x, my=mouse.y, damp=Math.pow(.87,k);
+    for(const q of words){
+      if(!q.born){
+        if(done||(T>.9&&(q.tx-wordRange[0])/span<=sweep)){q.born=true;q.x=tip.x+rnd(-3,3);q.y=tip.y+rnd(-3,3);q.vx=rnd(-3,3);q.vy=rnd(-3,3)}else continue;
       }
+      if(!REDUCED){
+        q.vx+=(q.tx-q.x)*.022*k;q.vy+=(q.ty-q.y)*.022*k;
+        const dx=q.x-mx,dy=q.y-my,d2=dx*dx+dy*dy;
+        if(d2<5625&&d2>.1){const d=Math.sqrt(d2),f=(75-d)/75*2.6*k;q.vx+=dx/d*f;q.vy+=dy/d*f}
+        q.vx*=damp;q.vy*=damp;q.x+=q.vx*k;q.y+=q.vy*k;
+      }
+      const a=.74+.26*Math.sin(time*q.f+q.p);
+      stamp(fx,q.g?GLINT[q.c]:DOT[q.c],q.x,q.y-sy,q.g?q.s*3.6:q.s*1.25,a);
     }
-
-    function drawStar(x, y, r) {
-      ctx.beginPath();
-      for (let i = 0; i < 4; i++) {
-        const a = (i * Math.PI) / 2;
-        ctx.moveTo(x, y);
-        ctx.lineTo(x + Math.cos(a) * r * 1.9, y + Math.sin(a) * r * 1.9);
-      }
-      ctx.stroke();
+  }
+  /* stream */
+  if(done&&!REDUCED&&sy<heroH){
+    makePath(tip);const grow=skipIntro?1:clamp((now-doneAt)/2000,0,1), n=path.length-1;
+    for(const q of stream){
+      q.u=(q.u+q.v*dt*1.4)%1;if(q.u>grow)continue;
+      const i=q.u*n|0,f=q.u*n-i,a=path[i],b=path[Math.min(n,i+1)];
+      const spread=Math.min(1,q.u*3)*lane.half;
+      const y=a[1]+(b[1]-a[1])*f+Math.sin(q.u*19-time*1.8)*spread*.32+q.o*spread*.66+Math.sin(time*2+q.p)*1.5;
+      const hot=q.u<.06;
+      stamp(fx,hot?HOT:q.g?GLINT[q.c]:DOT[q.c],a[0]+(b[0]-a[0])*f,y-sy,q.g?q.s*3:q.s*(hot?2:1.25),(.55+.4*Math.sin(time*3+q.p))*(q.u>.9?(1-q.u)*10:1));
     }
-
-    // Wand cursor follow
-    const wandWrap = document.getElementById('wand-wrap');
-    const wand = { x: W * 0.35, y: H * 0.42, tx: W * 0.35, ty: H * 0.42, intro: true };
-    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    window.addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
-      wand.intro = false;
-      wand.tx = e.clientX;
-      wand.ty = e.clientY;
-      if (Math.random() > 0.65) {
-        particles.push({
-          x: e.clientX, y: e.clientY,
-          vx: (Math.random() - 0.5) * 1.1,
-          vy: Math.random() * 0.8 - 0.2,
-          life: 0.9, decay: 0.032,
-          size: Math.random() * 2.2 + 0.9,
-          color: COLORS[Math.floor(Math.random() * 3)],
-          star: false
-        });
-      }
-    });
-
-    // Every click casts a spell!
-    window.addEventListener('pointerdown', e => {
-      if (isReduced) return;
-      spawnGlitter(e.clientX, e.clientY, 34, 5.2);
-    });
-
-    // Intro: painted hand writes "portfolio" in gold glitter
-    const goldText = document.getElementById('gold-word-text');
-    let introStart = 0;
-    function stepIntro(now) {
-      if (isReduced) {
-        goldText.setAttribute('stroke-dashoffset', '0');
-        goldText.setAttribute('fill-opacity', '1');
-        return;
-      }
-      if (!introStart) introStart = now;
-      const t = (now - introStart) / 1000;
-      if (t < 3.2) {
-        const p = Math.min(1, t / 2.6);
-        goldText.setAttribute('stroke-dashoffset', String(1400 * (1 - p)));
-        goldText.setAttribute('fill-opacity', String(Math.max(0, (p - 0.55) / 0.45)));
-        if (wand.intro) {
-          const r = document.getElementById('gold-word-svg').getBoundingClientRect();
-          const wx = r.left + r.width * (0.14 + 0.72 * p);
-          const wy = r.top + r.height * (0.55 + Math.sin(p * Math.PI * 6) * 0.14);
-          wand.tx = wx; wand.ty = wy;
-          if (Math.random() > 0.35) {
-            particles.push({
-              x: wx, y: wy,
-              vx: (Math.random() - 0.5) * 1.8,
-              vy: (Math.random() - 0.5) * 1.8,
-              life: 1, decay: 0.024,
-              size: Math.random() * 3 + 1.2,
-              color: COLORS[Math.floor(Math.random() * 3)],
-              star: Math.random() > 0.5
-            });
-          }
-        }
-        requestAnimationFrame(stepIntro);
-      } else {
-        goldText.setAttribute('stroke-dashoffset', '0');
-        goldText.setAttribute('fill-opacity', '1');
-      }
+    if(Math.random()<.3)spark(tip.x,tip.y,rnd(-1,1),rnd(-1,.5),{s:rnd(3,8)});
+    stamp(fx,HOT,tip.x,tip.y-sy,22+Math.sin(time*5)*5,.85);
+  }
+  /* ribbon + small hand */
+  if(!REDUCED&&rib.length){
+    const end=clamp((sy-(docH-H*1.6))/(H*.6),0,1), headY=sy+H*(.58+.42*end);
+    let goal=0;for(let i=1;i<rib.length;i++){const a=rib[i-1],b=rib[i];if(b.y<=headY)goal=b.s;else{if(a.y<=headY)goal=a.s+(b.s-a.s)*(headY-a.y)/((b.y-a.y)||1);break}}
+    headS+=(goal-headS)*Math.min(1,.14*k);
+    if(sy>10)for(const q of ribSpecks){if(q.s>headS)break;const y=q.y-sy;if(y<-10||y>H+10)continue;
+      stamp(bx,q.g?GLINT[q.c]:DOT[q.c],q.x,y,q.g?q.sz*3.4:q.sz*1.25,.6+.35*Math.sin(time*2.3+q.p))}
+    const show=pastHero;
+    mini.style.opacity=show?1:0;
+    document.body.classList.toggle('wandcursor',show&&cursorMode);
+    if(show){
+      const p=pointAt(headS), x=cursorMode?mouse.cx:p.x, y=cursorMode?mouse.cy:p.y-sy;
+      const flip=x<W/2, mw=mini.offsetWidth, mh=mini.offsetHeight, ox=(flip?1-TIP_X:TIP_X)*mw, oy=TIP_Y*mh;
+      mini.style.transform=`translate(${x-ox}px,${y-oy}px)${flip?' scaleX(-1)':''}`;
+      if(!cursorMode&&Math.abs(goal-headS)>6&&Math.random()<.5)spark(p.x,p.y,rnd(-.8,.8),rnd(-.5,.8));
     }
-    requestAnimationFrame(stepIntro);
+  }
+  /* loose sparkles */
+  for(let i=loose.length-1;i>=0;i--){
+    const q=loose[i];q.life-=q.d*k;if(q.life<=0){loose.splice(i,1);continue}
+    q.vy+=q.grav*k;q.vx*=Math.pow(.97,k);q.x+=q.vx*k;q.y+=q.vy*k;
+    stamp(fx,q.g?GLINT[q.c]:DOT[q.c],q.x,q.y-sy,q.g?q.s*2.6:q.s,q.life);
+  }
+  fx.globalAlpha=bx.globalAlpha=1;
+}
 
-    function animate() {
-      ctx.clearRect(0, 0, W, H);
+/* ---------- spells ---------- */
+function cast(x,y){
+  if(!done)return;
+  shape=(shape+1)%SHAPES.length;
+  const t=targets(SHAPES[shape],words.length), cx=(wordRange[0]+wordRange[1])/2, cy=wordBox.y+wordBox.h/2;
+  words.forEach((q,i)=>{q.tx=t[i*2];q.ty=t[i*2+1];
+    if(REDUCED){q.x=q.tx;q.y=q.ty;return}
+    const dx=q.x-cx,dy=q.y-cy,d=Math.hypot(dx,dy)||1,s=rnd(7,17);q.vx+=-dy/d*s+rnd(-2,2);q.vy+=dx/d*s*.7+rnd(-2,2)});
+  flick=9;const tip=tipNow();burst(tip.x,tip.y,60,7);if(x!==undefined)burst(x,y,50,6);
+}
+$('#spell').addEventListener('click',()=>cast());
+addEventListener('click',e=>{
+  if(e.target.closest('#spell'))return;
+  if(e.target.closest('a,button,input,form,label')){if(e.clientX||e.clientY)burst(e.pageX,e.pageY,14,3.5);return}
+  if(e.target.closest('#hero'))cast(e.pageX,e.pageY);else burst(e.pageX,e.pageY,24,4.5);
+});
+addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  const sp=Math.hypot(e.clientX-mouse.cx,e.clientY-mouse.cy);
+  mouse={x:e.pageX,y:e.pageY,cx:e.clientX,cy:e.clientY};cursorMode=true;
+  if(!REDUCED&&scrollY>heroH*.62)for(let i=0;i<Math.min(4,sp/14+(Math.random()<.4?1:0));i++)spark(e.pageX+rnd(-3,3),e.pageY+rnd(-3,3),rnd(-.5,.5),rnd(-.2,.6),{grav:.04});
+});
+document.addEventListener('mouseleave',()=>{mouse={x:-999,y:-999,cx:-999,cy:-999};cursorMode=false});
+addEventListener('scroll',()=>{cursorMode=false;mouse.x=mouse.y=-999;$('#nav').classList.toggle('scrolled',scrollY>30)},{passive:true});
 
-      // Ambient twinkling stars
-      for (const s of stars) {
-        s.a += s.s;
-        const alpha = 0.25 + (Math.sin(s.a) * 0.5 + 0.5) * 0.65;
-        ctx.fillStyle = `rgba(245, 208, 122, ${alpha.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+/* ---------- mirrors ---------- */
+$$('.mirror').forEach(m=>{
+  const mist=m.querySelector('.mist');
+  m.addEventListener('pointerenter',e=>{
+    const r=mist.getBoundingClientRect();
+    mist.style.setProperty('--mx',clamp((e.clientX-r.left)/r.width*100,0,100)+'%');mist.style.setProperty('--my',clamp((e.clientY-r.top)/r.height*100,0,100)+'%');
+    const f=m.querySelector('.frame').getBoundingClientRect();
+    if(!REDUCED)for(let i=0;i<40;i++){const x=rnd(f.left,f.right),y=Math.random()<.5?f.top+rnd(0,30):rnd(f.top+f.height*.3,f.bottom);spark(Math.random()<.5?x:(Math.random()<.5?f.left:f.right),y+scrollY,rnd(-1.5,1.5),rnd(-2,0))}
+  });
+});
 
-      // Spell shockwave rings
-      for (let i = rings.length - 1; i >= 0; i--) {
-        const rg = rings[i];
-        rg.r += (rg.maxR - rg.r) * 0.12;
-        rg.alpha -= 0.032;
-        if (rg.alpha <= 0) { rings.splice(i, 1); continue; }
-        ctx.strokeStyle = `rgba(245, 208, 122, ${rg.alpha.toFixed(2)})`;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+/* ---------- the wish ---------- */
+const input=$('#w'), msg=$('#msg');
+$('#mail').href='mailto:'+EMAIL;
+$('#wish').addEventListener('submit',e=>{
+  e.preventDefault();
+  const wish=input.value.trim().replace(/^i wish for a website that\s*(…|\.\.\.)?\s*/i,'');
+  if(!wish){msg.textContent='Type your wish first, then I can grant it.';input.focus();return}
+  const r=input.getBoundingClientRect();
+  if(!REDUCED)for(let i=0;i<170;i++)spark(rnd(r.left,r.right),rnd(r.top,r.bottom)+scrollY,rnd(-2,2),rnd(-7,-1),{grav:-.04,d:rnd(.008,.018)});
+  input.value='';msg.textContent='Your wish is on its way. Your email app should open now.';
+  setTimeout(()=>{location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Hi '+NAME+', I have a wish')}&body=${encodeURIComponent('I wish for a website that '+wish)}`},1100);
+});
 
-      // Glitter particles
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.06;
-        p.vx *= 0.985;
-        p.life -= p.decay;
-        if (p.life <= 0) { particles.splice(i, 1); continue; }
-        ctx.globalAlpha = p.life;
-        ctx.fillStyle = p.color;
-        ctx.strokeStyle = p.color;
-        ctx.lineWidth = 1.4;
-        if (p.star) drawStar(p.x, p.y, p.size);
-        else {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.globalAlpha = 1;
-
-      if (!isReduced) {
-        wand.x += (wand.tx - wand.x) * 0.25;
-        wand.y += (wand.ty - wand.y) * 0.25;
-        wandWrap.style.transform = `translate3d(${wand.x.toFixed(1)}px, ${wand.y.toFixed(1)}px, 0)`;
-      }
-
-      requestAnimationFrame(animate);
-    }
-    animate();
-  </script>
+/* ---------- start ---------- */
+function layout(instant){
+  sizeCanvas();layoutSky();heroH=$('#hero').offsetHeight;fitHand();
+  buildWord(instant);buildStream();buildRibbon();lastW=W;
+}
+let rt;
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{
+  if(phone()&&document.documentElement.clientWidth===lastW){sizeCanvas();return}
+  layout(true);if(!done)reveal();
+},180)});
+Promise.race([document.fonts?document.fonts.load("400 100px 'Instrument Serif'"):Promise.resolve(),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{
+  layout(skipIntro);if(skipIntro)reveal();requestAnimationFrame(frame);
+  addEventListener('load',()=>{heroH=$('#hero').offsetHeight;buildRibbon()});
+});
+</script>
 </body>
 </html>
