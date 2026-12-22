@@ -227,22 +227,21 @@
 
     .choice-magic {
       --hover-rot: -1deg;
-      background: radial-gradient(circle at 30% 15%, #2a1e52 0%, #0e0b1a 85%);
-      color: #f6efe2;
-      border-color: rgba(245, 208, 122, 0.25);
+      background-color: #fffdf8;
+      background-image: radial-gradient(rgba(201, 148, 42, 0.22) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
-    .choice-magic:hover { border-color: #f5d07a; }
-    .choice-magic .choice-desc { color: #b4a9c9; }
-    .badge-magic { background: linear-gradient(135deg, #fff2be, #f5d07a); color: #161026; }
+    .choice-magic:hover { border-color: #c9942a; }
+    .badge-magic { background: #c9942a; color: #fff; }
     .choice-title-magic {
       font-family: 'Instrument Serif', serif;
       font-style: italic;
       font-size: clamp(32px, 4vw, 42px);
-      line-height: 1;
-      color: #f5d07a;
+      line-height: 0.98;
+      color: #9e6f14;
       margin-bottom: 10px;
     }
-    .choice-magic .cta { background: linear-gradient(135deg, #fff2be, #c9942a); color: #161026; }
+    .choice-magic:hover .cta { background: #c9942a; color: #fff; }
 
     .badge {
       display: inline-flex;
@@ -325,7 +324,7 @@
   <main class="wrap">
     <div class="kicker">VANSHU AGARWAL · PORTFOLIO</div>
     <h1>Choose your <em>edition.</em></h1>
-    <p class="sub">Two hand-crafted ways to explore my work — pick the drawing board or the dotted notebook.</p>
+    <p class="sub">Three hand-crafted ways to explore my work — pick the drawing board, the dotted notebook, or the magic wand.</p>
 
     <div class="grid">
       <a class="choice choice-pencil" href="pencil.html">
@@ -344,7 +343,7 @@
 
       <a class="choice choice-magic" href="magic.html">
         <span class="badge badge-magic">NEW · ✦</span>
-        <div class="choice-title-magic">Magic Wand</div>
+        <div class="choice-title-magic">Magic Wand Portfolio</div>
         <p class="choice-desc">A clean white page where a gold wand writes "portfolio" in glitter, and every click casts a spell.</p>
         <span class="cta">Open Magic ↗</span>
       </a>
